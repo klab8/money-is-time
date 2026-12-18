@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Time Price · KLAB8</title>
+<style>
+*{box-sizing:border-box}
+:root{--green:#143d34;--dim:#526961;--gold:#f7ce70;--line:#dce3d9;--soft:#e5efe4;color:var(--green);background:#f6f7f0;font:16px/1.55 system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}
+body,h1,h2,p{margin:0}
+button,input{font:inherit;color:inherit;min-width:0}
+button,a{cursor:pointer;touch-action:manipulation}
+button{border:1px solid var(--line);background:white;min-height:44px;padding:8px 16px;border-radius:12px;font-weight:650;font-size:14px}
+button:hover{filter:brightness(.96)}
+:focus-visible{outline:3px solid #db9c32;outline-offset:3px}
+header{border-bottom:1px solid var(--line)}
+.wrap{max-width:1096px;width:90%;margin:auto}
+header .wrap,.row,.brand,.link,.heading,.tabs,.center{display:flex;align-items:center}
+header .wrap,.row{justify-content:space-between;gap:10px}
+header .wrap{height:76px}
+.brand{font:bold 24px Arial,sans-serif;letter-spacing:-1px;gap:10px}
+.brand svg{width:38px}
+.link{gap:9px;text-decoration:none;color:inherit;font-size:14px;font-weight:650;padding:10px 0}
+.link b{padding:1px 9px;background:#dfebdc;border-radius:22px}
+svg{flex:none;vertical-align:middle}
+main{padding:44px 0 28px}
+h1{font-size:clamp(26px,3.5vw,40px);line-height:1.35;letter-spacing:-.055em}
+.sub{margin:9px 0 27px;color:var(--dim)}
+.grid{display:grid;grid-template-columns: .94fr 1.06fr;gap:20px;align-items:stretch}
+.card,dialog{background:#fff;border-radius:23px;border:1px solid var(--line);padding:30px;min-width:0;box-shadow:0 4px 8px #16423304}
+label{display:block;font-size:15px;font-weight:650}
+.box{display:flex;align-items:center;gap:7px;border:1px solid #cdd9d0;background:#fcfdfb;margin-top:8px;border-radius:12px;padding:0 15px;color:var(--dim);font-weight:500;white-space:nowrap}
+.box:focus-within{border-color:#337864;box-shadow:0 0 0 3px #c9e5d6}
+input{background:transparent;outline:0!important;border:none;width:100%;font:600 23px/1.3 Arial,sans-serif;padding:14px 0;color:var(--green)}
+.price input{font-size:36px;letter-spacing:-1px}
+.price .box{padding:0 19px;font-size:22px}
+.presets{display:flex;gap:7px;margin:12px 0 26px;flex-wrap:wrap}
+.presets button{background:#f1f5ef;padding:7px 5px;flex:1;min-width:65px;border:1px solid transparent;font-weight:550}
+.presets button[aria-pressed=true]{background:#dfefe5;border-color:#7fb29a}
+.pair{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+.note,footer{font-size:14px;color:var(--dim);margin-top:18px}
+.result{color:white;background:#123f36;display:flex;flex-direction:column;border-color:#143e33;position:relative;overflow:hidden}
+.center{gap:16px;justify-content:space-between;flex:1;margin-bottom:20px}
+.result h2{color:#cee3d6;font-size:16px;font-weight:550}
+#duration{font-weight:700;font-size:clamp(42px,4.6vw,62px);letter-spacing:-.05em;line-height:1.35;margin:6px 0;color:#fffdf6;overflow-wrap:anywhere}
+#duration span{font-size:18px;margin:0 6px;letter-spacing:0}
+#duration.long{font-size:32px}
+#detail{font-size:15px;color:#c6dfd2;overflow-wrap:anywhere}
+#detail strong{color:var(--gold);font-size:21px}
+.readout{min-width:0}
+#dial{width:40%;max-width:198px;transform:rotate(-.001deg)}
+.action{background:var(--gold);color:#15382d;border:0;width:100%;font-size:16px;min-height:54px;display:flex;align-items:center;justify-content:center;gap:10px}
+button:disabled{opacity:.56;cursor:default}
+#saveinfo{color:#bed5ca;text-align:center;margin:11px 0 0;font-size:14px}
+section#list{margin-top:38px;scroll-margin:16px}
+.heading{gap:10px}
+h2{font-size:21px;letter-spacing:-.025em}
+.tabs{gap:22px;overflow:auto;border-bottom:1px solid #cad7cd;margin:14px 0 0}
+.tabs button{border-radius:0;background:transparent;padding:10px 1px 12px;white-space:nowrap;color:var(--dim);border:0;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--green);border-color:#24725b}
+#items{margin-top:14px}
+.empty{text-align:center;background:#edf1e9;border-radius:15px;color:var(--dim);padding:30px 14px;font-size:15px}
+.item{background:white;padding:18px 22px;border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;flex-wrap:wrap}
+.item strong{font-size:17px;overflow-wrap:anywhere}
+.item p,.item time{font-size:14px;color:var(--dim)}
+.item time{display:block}
+.controls{display:flex;gap:7px;flex-wrap:wrap}
+.controls button{padding:8px 12px}
+.primary{background:var(--green);color:white}
+#total{font-size:14px;color:#226449}
+footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:10px 0 32px;font-size:13px}
+footer b{letter-spacing:2px}
+dialog{color:inherit;width:min(92%,430px);padding:26px}
+dialog::backdrop{background:#06251ec2}
+dialog p{margin:12px 0 20px;color:var(--dim)}
+dialog input{font:inherit;padding:13px 0}
+dialog .controls{margin-top:24px;justify-content:flex-end}
+#notice{margin:15px 0;color:#874411}
+@media(max-width:950px){.grid{grid-template-columns:1fr 1fr;gap:14px}.card{padding:21px}.wrap{width:94%}.pair{gap:10px}.box{padding:0 10px}.center{gap:4px}#dial{width:35%}#duration{font-size:40px}#duration span{font-size:16px;margin:0 3px}}
+@media(max-width:760px){.wrap{width:min(92%,560px)}header .wrap{height:61px}.brand{font-size:21px;gap:7px}.brand svg{width:32px}.grid{grid-template-columns:1fr}main{padding:24px 0 8px}.sub{margin:5px 0 17px;font-size:14px}.card{padding:18px;border-radius:19px}.price input{font-size:30px;padding:9px 0}.presets{margin:9px 0 16px;gap:5px}.presets button{font-size:13px;min-width:54px}.box{margin-top:5px;font-size:14px}input{font-size:20px;padding:10px 0}.note{margin-top:11px;font-size:13px}.center{margin-bottom:15px}#dial{width:36%}#duration{font-size:clamp(32px,10vw,48px)}#detail{font-size:14px}#detail strong{font-size:18px}#saveinfo{font-size:13px;margin-top:8px}.action{min-height:48px}section#list{margin-top:25px}.item{padding:16px}.tabs{gap:15px}#list>.row{align-items:flex-start;flex-direction:column;gap:2px}}
+@media(max-width:365px){.card{padding:13px}.link{gap:5px}#dial{width:31%}.tabs{gap:11px}label{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#143f35"/><path d="M12 9h16c0 8-6 8-6 11s6 3 6 11H12c0-8 6-8 6-11S12 17 12 9Z" fill="none" stroke="#ffdc87" stroke-width="2.3" stroke-linejoin="round"/><path d="M14 30l6-6 6 6m-11-17h10l-5 4Z" fill="#ffdc87"/></svg>Time Price</div>
+<a class="link" href="#list"><svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></svg>保留リスト <b id="count">0</b></a></div></header>
+<main class="wrap">
+<h1>その買い物、何時間分？</h1>
+<p class="sub">値段を働く時間に換算して、買う前にひと呼吸。</p>
+<div class="grid">
+<section class="card" aria-label="計算条件">
+<label class="price">商品の値段<div class="box"><input id="price" inputmode="numeric" value="5,000" maxlength="15" autocomplete="off" placeholder="0">円</div></label>
+<div class="presets" id="presets"><button>500円</button><button>1,000円</button><button>5,000円</button><button>1万円</button></div>
+<div class="pair"><label>時給<div class="box"><input id="wage" inputmode="numeric" maxlength="10" value="1,100" autocomplete="off">円</div></label><label>1回の勤務時間<div class="box"><input id="hours" inputmode="decimal" maxlength="5" value="3" autocomplete="off">時間</div></label></div>
+<p class="note">税金や休憩時間を含まない概算です。<br>3時間30分の勤務なら「3.5」と入力。</p>
+</section>
+<section class="card result" aria-label="換算結果">
+<div class="center"><div class="readout" aria-live="polite"><h2>必要な労働時間</h2><div id="duration"></div><p id="detail"></p></div>
+<svg id="dial" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" stroke="#60867a" fill="#103b32"/><circle cx="100" cy="100" r="86" fill="none" stroke="#305b50" stroke-width="7"/><circle id="arc" cx="100" cy="100" r="86" fill="none" stroke="#f7ce70" stroke-width="7" pathLength="100" stroke-linecap="round" transform="rotate(-90 100 100)"/><g id="ticks"></g><g fill="#deeee3" font-size="14" font-weight="600" text-anchor="middle"><text x="100" y="46">12</text><text x="158" y="105">3</text><text x="100" y="164">6</text><text x="42" y="105">9</text></g><path id="short" d="M100 105V59" stroke="#f7ce70" stroke-width="6" stroke-linecap="round"/><path id="long" d="M100 109V42" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="100" r="5" stroke="#f7ce70" fill="#143d34" stroke-width="3"/></svg></div>
+<button class="action" id="hold"><svg width="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>24時間、買うのを待つ</button>
+<p id="saveinfo">保留リストに入れて、明日もう一度考えよう。</p>
+</section></div>
+<p id="notice" hidden role="alert"></p>
+<section id="list"><div class="row"><h2>保留リスト</h2><span id="total"></span></div>
+<div class="tabs" id="tabs"><button aria-pressed="true">保留中</button><button aria-pressed="false">見送った</button><button aria-pressed="false">購入した</button></div>
+<div id="items" aria-live="polite"></div></section>
+<footer><span>記録はこのブラウザに保存されます。自動通知はありません。</span><b>KLAB8</b></footer></main>
+<dialog id="modal"><form id="form"><h2 id="title">24時間保留する</h2><p id="summary"></p><label id="nameField">商品名（任意）<div class="box"><input id="itemName" maxlength="60" placeholder="例：ワイヤレスイヤホン" autocomplete="off"></div></label><div class="controls"><button type="button" id="cancel">キャンセル</button><button class="primary" id="ok">保留する</button></div></form></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString("ja-JP"),key="klab8.timeprice.v1",day=86400000;
+let state={wage:1100,hours:3,items:[]},tab=0,action=null,locked=false;
+const fields=["price","wage","hours"],presets=[500,1000,5000,10000],tabs=[...$("tabs").children];
+const number=s=>String(s).normalize("NFKC").replace(/[,\s円￥¥]/g,"");
+function valid(x){return Number.isInteger(x.wage)&&x.wage>0&&x.wage<=9999999&&Number.isFinite(x.hours)&&x.hours>=.01&&x.hours<=24}
+function priceOK(p){return Number.isInteger(p)&&p>0&&p<=999999999}
+function warn(t){$("notice").hidden=false;$("notice").textContent=t}
+function read(){
+ try{
+ const d=JSON.parse(localStorage.getItem(key));if(d===null)return;
+ if(!valid(d)||!Array.isArray(d.items)||!d.items.every(x=>valid(x)&&priceOK(x.price)&&Number.isFinite(x.at)&&typeof x.name==="string"&&[0,1,2].includes(x.status)))throw Error();
+ state=d;
+ }catch{locked=true;warn("保存領域を確認できません。計算のみ利用できます。")}
+}
+function save(){
+ if(locked)return;
+ try{localStorage.setItem(key,JSON.stringify(state))}
+ catch{warn("端末に保存できません。変更はこの画面を閉じると消えます。")}
+}
+function node(tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
+function minutes(x){return Math.round(x.price*60/x.wage)}
+function time(m){return !m?"1分未満":(m>=60?fmt(Math.floor(m/60))+"時間":"")+(m%60?m%60+"分":"")}
+function current(){
+ const [p,w,h]=fields.map(id=>number($(id).value));
+ if(!/^\d+$/.test(p)||!priceOK(+p)||!/^\d+$/.test(w)||!/^\d+(\.\d{1,2})?$/.test(h)||!valid({wage:+w,hours:+h}))return null;
+ return {price:+p,wage:+w,hours:+h}
+}
+function calc(){
+ const x=current(),out=$("duration"),detail=$("detail"),m=x?minutes(x):0;
+ out.replaceChildren();detail.replaceChildren();$("hold").disabled=!x||locked;
+ out.classList.toggle("long",!x||m>=6000);
+ if(!x){out.textContent="—";detail.textContent="値段は1〜999,999,999円、時給は1〜9,999,999円、勤務は0.01〜24時間で入力してね。"}
+ else{
+ if(m>=60)out.append(fmt(Math.floor(m/60)),node("span","時間"));
+ if(m%60||!m)out.append(String(m%60||1),node("span",m?"分":"分未満"));
+ const shifts=x.price/x.wage/x.hours;
+ detail.append(x.hours+"時間勤務で ",node("strong",shifts<.01?"0.01回未満":"約"+fmt(Math.round(shifts*100)/100)+"回分"));
+ if(x.wage!==state.wage||x.hours!==state.hours){state.wage=x.wage;state.hours=x.hours;save()}
+ }
+ $("short").setAttribute("transform","rotate("+m%720/2+" 100 100)");
+ $("long").setAttribute("transform","rotate("+m%60*6+" 100 100)");
+ $("arc").setAttribute("stroke-dasharray",Math.min(100,m/7.2)+" 100");
+ [...$("presets").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(x?.price===presets[i])));
+}
+function ask(title,summary,ok,needName,fn){
+ $("title").textContent=title;$("summary").textContent=summary;$("ok").textContent=ok;$("itemName").value="";$("nameField").hidden=!needName;action=fn;$("modal").showModal()
+}
+$("form").onsubmit=e=>{e.preventDefault();$("modal").close();action();save();render();$("list").scrollIntoView({block:"nearest"})};
+$("cancel").onclick=()=>$("modal").close();
+$("hold").onclick=()=>{
+ const x=current();if(!x)return;
+ ask("24時間保留する",fmt(x.price)+"円 · "+time(minutes(x))+"相当の買い物です。明日、このリストで見直せます。","保留する",true,()=>{
+ state.items.unshift({...x,at:Date.now(),name:$("itemName").value.trim()||"名前なしの商品",status:0});tab=0})
+};
+function remaining(x){
+ const left=Math.ceil((x.at+day-Date.now())/60000);
+ return left<=0?"24時間経過。今も欲しい？":"見直しまであと"+time(left)
+}
+function render(){
+ tabs.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===tab)));
+ $("count").textContent=state.items.filter(x=>x.status===0).length;
+ const list=state.items.filter(x=>x.status===tab),items=$("items");
+ $("total").textContent=list.length?["保留中","見送った金額","購入額"][tab]+" "+fmt(list.reduce((a,x)=>a+x.price,0))+"円":"";
+ items.replaceChildren();
+ if(!list.length)items.append(node("p",["保留中の買い物はありません。","見送った買い物はありません。","購入した記録はありません。"][tab],"empty"));
+ for(const x of list){
+ const line=node("article","","item"),info=node("div",""),buttons=node("div","","controls");
+ info.append(node("strong",x.name),node("p",fmt(x.price)+"円 · "+time(minutes(x))+"（時給"+fmt(x.wage)+"円）"));
+ const t=node("time",tab?new Date(x.at).toLocaleDateString("ja-JP")+" に保留":remaining(x));t.dateTime=new Date(x.at+day).toISOString();info.append(t);
+ function add(label,fn,cls){const b=node("button",label,cls);b.onclick=fn;buttons.append(b)}
+ function move(s){x.status=s;tab=s;save();render()}
+ if(!tab){add("見送る",()=>move(1),"primary");add("購入した",()=>move(2))}
+ else add("保留に戻す",()=>move(0));
+ add("削除",()=>ask("記録を削除する？",x.name+"（"+fmt(x.price)+"円）をリストから削除します。","削除する",false,()=>{state.items=state.items.filter(y=>y!==x)}));
+ line.append(info,buttons);items.append(line)
+ }
+}
+for(let i=0;i<60;i++){
+ const n=document.createElementNS("http://www.w3.org/2000/svg","path");
+ n.setAttribute("d","M100 24v"+(i%5?4:9));n.setAttribute("stroke",i%5?"#70a292":"#f0f7ed");n.setAttribute("stroke-width",i%5?1:2);n.setAttribute("transform","rotate("+i*6+" 100 100)");$("ticks").append(n)
+}
+function format(id){const el=$(id),s=number(el.value);if(/^\d+$/.test(s))el.value=id==="hours"?String(+s):fmt(+s)}
+fields.forEach(id=>{
+ const f=$(id);f.oninput=calc;f.onfocus=()=>{f.value=number(f.value);f.select()};f.onblur=()=>{format(id);calc()};f.onkeydown=e=>{if(e.key==="Enter")f.blur()}
+});
+[...$("presets").children].forEach((b,i)=>b.onclick=()=>{$("price").value=fmt(presets[i]);calc()});
+tabs.forEach((b,i)=>b.onclick=()=>{tab=i;render()});
+function init(){read();$("wage").value=fmt(state.wage);$("hours").value=state.hours;calc();render()}
+document.querySelector(".link").onclick=()=>{tab=0;render()};
+init();window.addEventListener("storage",e=>{if(e.key===key){$("modal").close();state={wage:1100,hours:3,items:[]};init()}});
+setInterval(()=>{if(!tab)document.querySelectorAll(".item time").forEach((t,i)=>t.textContent=remaining(state.items.filter(x=>!x.status)[i]))},15000);
+</script>
+</body></html>
