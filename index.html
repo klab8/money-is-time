@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f7f0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Time Price · KLAB8</title>
+<title>Money is Time · KLAB8</title>
 <style>
 *{box-sizing:border-box}
 :root{--green:#143d34;--dim:#526961;--gold:#f7ce70;--line:#dce3d9;--soft:#e5efe4;color:var(--green);background:#f6f7f0;font:16px/1.55 system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}
@@ -81,13 +81,16 @@ dialog .controls{margin-top:24px;justify-content:flex-end}
 @media(max-width:950px){.grid{grid-template-columns:1fr 1fr;gap:14px}.card{padding:21px}.wrap{width:94%}.pair{gap:10px}.box{padding:0 10px}.center{gap:4px}#dial{width:35%}#duration{font-size:40px}#duration span{font-size:16px;margin:0 3px}}
 @media(max-width:760px){.wrap{width:min(92%,560px)}header .wrap{height:61px}.brand{font-size:21px;gap:7px}.brand svg{width:32px}.grid{grid-template-columns:1fr}main{padding:24px 0 8px}.sub{margin:5px 0 17px;font-size:14px}.card{padding:18px;border-radius:19px}.price input{font-size:30px;padding:9px 0}.presets{margin:9px 0 16px;gap:5px}.presets button{font-size:13px;min-width:54px}.box{margin-top:5px;font-size:14px}input{font-size:20px;padding:10px 0}.note{margin-top:11px;font-size:13px}.center{margin-bottom:15px}#dial{width:36%}#duration{font-size:clamp(32px,10vw,48px)}#detail{font-size:14px}#detail strong{font-size:18px}#saveinfo{font-size:13px;margin-top:8px}.action{min-height:48px}section#list{margin-top:25px}.item{padding:16px}.tabs{gap:15px}#list>.row{align-items:flex-start;flex-direction:column;gap:2px}}
 @media(max-width:365px){.card{padding:13px}.link{gap:5px}#dial{width:31%}.tabs{gap:11px}label{font-size:14px}}
+h1 span,.brand,.link{white-space:nowrap}
+@media(max-width:540px){h1{font-size:clamp(23px,6.6vw,30px)}h1 span{display:block}}
+@media(max-width:365px){.brand{font-size:18px;gap:5px}.brand svg{width:27px}.link{font-size:13px}.link svg{display:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#143f35"/><path d="M12 9h16c0 8-6 8-6 11s6 3 6 11H12c0-8 6-8 6-11S12 17 12 9Z" fill="none" stroke="#ffdc87" stroke-width="2.3" stroke-linejoin="round"/><path d="M14 30l6-6 6 6m-11-17h10l-5 4Z" fill="#ffdc87"/></svg>Time Price</div>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#143f35"/><path d="M12 9h16c0 8-6 8-6 11s6 3 6 11H12c0-8 6-8 6-11S12 17 12 9Z" fill="none" stroke="#ffdc87" stroke-width="2.3" stroke-linejoin="round"/><path d="M14 30l6-6 6 6m-11-17h10l-5 4Z" fill="#ffdc87"/></svg>Money is Time</div>
 <a class="link" href="#list"><svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></svg>保留リスト <b id="count">0</b></a></div></header>
 <main class="wrap">
-<h1>その買い物、何時間分？</h1>
+<h1>その買い物、<span>人生の何時間分ですか。</span></h1>
 <p class="sub">値段を働く時間に換算して、買う前にひと呼吸。</p>
 <div class="grid">
 <section class="card" aria-label="計算条件">
